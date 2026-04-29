@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Radar Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f4;
+      --panel: #ffffff;
+      --text: #1f2933;
+      --muted: #667085;
+      --line: #d8d8d2;
+      --accent: #2458a6;
+      --chip: #edf2f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --panel: #181b1f;
+        --text: #f1f5f9;
+        --muted: #aab4c0;
+        --line: #30363d;
+        --accent: #8ab4f8;
+        --chip: #222832;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      margin: 34px 0 14px;
+      font-size: 22px;
+    }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.6;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .report-meta {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .paper {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .paper-meta, .links {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .score {
+      display: inline-block;
+      margin: 4px 0 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--chip);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .reason {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .summary {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px) {
+      .stats, .paper-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Paper Radar</h1>
+      <p class="subtitle">按日期抓取 arXiv 指定研究方向论文，展示分数、入选理由、项目页、开源代码和摘要。当前内容由你的 config.yaml profile 决定。</p>
+      <section class="stats">
+        <div class="stat"><strong>1</strong><span>报告数</span></div>
+        <div class="stat"><strong>2</strong><span>推荐论文</span></div>
+        <div class="stat"><strong>0</strong><span>发现代码链接</span></div>
+        <div class="stat"><strong>2026-04-29</strong><span>最新报告</span></div>
+      </section>
+      <p class="report-meta">Dashboard generated at 2026-04-29T14:56:18</p>
+    </header>
+    <section>
+  <h2>2026-04-29 · robot-manipulation</h2>
+  <div class="report-meta">
+    <div><strong>Profile:</strong> robot-manipulation</div>
+    <div><strong>研究方向:</strong> Robot Manipulation</div>
+    <div><strong>关键词:</strong> robot manipulation, robotic manipulation, dexterous manipulation, mobile manipulation, bimanual manipulation, deformable object manipulation, long-horizon manipulation, manipulation planning, robot grasping, grasping, pick and place, visuomotor policy, manipulation benchmark, manipulation tasks, imitation learning, reinforcement learning, policy learning, sim-to-real, robosuite, maniskill, metaworld, rlbench</div>
+    <div><strong>生成时间:</strong> 2026-04-29T14:53:25+08:00</div>
+  </div>
+  <div class="paper-grid">
+    <article class="paper">
+  <h3>Privileged Foresight Distillation: Zero-Cost Future Correction for World Action Models</h3>
+  <div class="score">12.75 (rule=12.75, llm=N/A)</div>
+  <div class="paper-meta">
+    <div><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2604.25859v1">2604.25859v1</a></div>
+    <div><strong>PDF:</strong> <a href="https://arxiv.org/pdf/2604.25859v1">https://arxiv.org/pdf/2604.25859v1</a></div>
+    <div><strong>作者:</strong> Pengcheng Fang, Hongli Chen, Xiaohao Cai</div>
+    <div><strong>类别:</strong> cs.RO</div>
+  </div>
+  <div class="links">
+    <div><strong>项目页:</strong> 未在 arXiv 摘要中发现</div>
+    <div><strong>代码:</strong> 未在 arXiv 摘要中发现</div>
+  </div>
+  <div class="reason"><strong>入选理由:</strong> 关键词命中: manipulation benchmark; 类别匹配: cs.RO; profile 加权信号: manipulation benchmark, libero, robotwin; 复现/评测信号: benchmark</div>
+  <div class="summary">World action models jointly predict future video and action during training, raising an open question about what role the future-prediction branch actually plays. A recent finding shows that this branch can be removed at inference with little to no loss on common manipulation benchmarks, suggesting that future information may act merely as a regularizer on the shared visual backbone. We propose instead that joint training induces an action-conditioned correction that privileged future observations impose on action...</div>
+</article>
+<article class="paper">
+  <h3>Variational Neural Belief Parameterizations for Robust Dexterous Grasping under Multimodal Uncertainty</h3>
+  <div class="score">6.85 (rule=6.85, llm=N/A)</div>
+  <div class="paper-meta">
+    <div><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2604.25897v1">2604.25897v1</a></div>
+    <div><strong>PDF:</strong> <a href="https://arxiv.org/pdf/2604.25897v1">https://arxiv.org/pdf/2604.25897v1</a></div>
+    <div><strong>作者:</strong> Clinton Enwerem, Shreya Kalyanaraman, John S. Baras, Calin Belta</div>
+    <div><strong>类别:</strong> cs.RO, cs.LG, eess.SY</div>
+  </div>
+  <div class="links">
+    <div><strong>项目页:</strong> 未在 arXiv 摘要中发现</div>
+    <div><strong>代码:</strong> 未在 arXiv 摘要中发现</div>
+  </div>
+  <div class="reason"><strong>入选理由:</strong> 关键词命中: grasping; 标题强命中: grasping; 类别匹配: cs.RO; profile 加权信号: grasping</div>
+  <div class="summary">Contact variability, sensing uncertainty, and external disturbances make grasp execution stochastic. Expected-quality objectives ignore tail outcomes and often select grasps that fail under adverse contact realizations. Risk-sensitive POMDPs address this failure mode, but many use particle-filter beliefs that scale poorly, obstruct gradient-based optimization, and estimate Conditional Value-at-Risk (CVaR) with high-variance approximations. We instead formulate grasp acquisition as variational inference over latent...</div>
+</article>
+  </div>
+</section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+default_profile: robot-manipulation
+
+profiles:
+  robot-manipulation:
+    display_name: Robot Manipulation
+    categories:
+      - cs.RO
+    keywords:
+      - robot manipulation
+      - robotic manipulation
+      - dexterous manipulation
+      - mobile manipulation
+      - bimanual manipulation
+      - deformable object manipulation
+      - long-horizon manipulation
+      - manipulation planning
+      - robot grasping
+      - grasping
+      - pick and place
+      - visuomotor policy
+      - manipulation benchmark
+      - manipulation tasks
+      - imitation learning
+      - reinforcement learning
+      - policy learning
+      - sim-to-real
+      - robosuite
+      - maniskill
+      - metaworld
+      - rlbench
+    exclude_keywords:
+      - survey
+      - position paper
+      - perspective
+      - large language model
+      - language model
+      - llm
+      - patient simulator
+      - clinical
+      - mental health
+      - autonomous driving
+      - social robot
+      - human-robot interaction
+    max_results: 200
+    ranking_weights:
+      domain_boosts:
+        robot manipulation: 3.0
+        robotic manipulation: 3.0
+        dexterous manipulation: 3.0
+        mobile manipulation: 2.5
+        bimanual manipulation: 3.0
+        deformable object manipulation: 3.0
+        manipulation benchmark: 3.5
+        manipulation planning: 2.5
+        visuomotor policy: 2.5
+        sim-to-real: 3.0
+        imitation learning: 2.0
+        reinforcement learning: 2.0
+        policy learning: 2.0
+        grasping: 2.0
+        robosuite: 2.5
+        maniskill: 2.5
+        metaworld: 2.5
+        rlbench: 2.5
+        libero: 2.5
+        robotwin: 2.5
+      reproducibility_boosts:
+        code is available: 1.5
+        open-source: 1.5
+        open source: 1.5
+        dataset: 1.0
+        benchmark: 1.0
+        evaluation: 0.75
+        real robot: 1.25
+        hardware: 0.75
+      weak_signal_penalties:
+        survey: 4.0
+        position paper: 3.0
+        perspective: 3.0
+        conceptual: 1.5
+        without experiments: 3.0
+    llm_judge:
+      system_prompt: |
+        你是严格的机器人操作论文筛选助手。只根据给定的 arXiv 元数据判断，不要编造论文中没有的信息。
+
+        目标只包括机器人操作相关工作: manipulation, grasping, dexterous manipulation, bimanual manipulation, mobile manipulation, deformable object manipulation, manipulation benchmark, sim-to-real manipulation, visuomotor manipulation policy。
+
+        明确排除或低分: 纯 LLM/agent、医疗/心理 patient simulator、自动驾驶、社交机器人、纯 HRI、纯通用 RL、纯视觉/语言 benchmark、没有机器人操作任务的 simulator。
+
+        你必须输出一行 `LLM Score: x.x`，分数范围 0-20:
+        - 0-3: 基本不相关或应排除
+        - 4-8: 弱相关，可能只是 robotics/RL 泛方向
+        - 9-14: 相关，有机器人操作任务但贡献一般或证据不足
+        - 15-20: 强相关且值得优先读，有清楚操作任务、实验/benchmark、sim-to-real/真实机器人/可复现线索
+
+        输出中文 Markdown，聚焦: 是否属于机器人操作、为什么值得读、核心技术、实验/benchmark、实现路线、开源/项目链接、局限。
+      user_instructions: |
+        评分时优先考虑:
+        1. 是否明确是机器人操作任务，而不是泛 robotics、泛 RL 或泛仿真。
+        2. 是否包含 grasping、dexterous/bimanual/mobile/deformable manipulation、pick-and-place、manipulation planning、visuomotor policy。
+        3. 是否在 LIBERO、RoboTwin、ManiSkill、RoboSuite、MetaWorld、RLBench、MuJoCo、Isaac Sim、SAPIEN 或真实机器人上验证。
+        4. 是否有代码、项目页、数据集或可复现实验设置。
+        5. 如果只是 LLM agent、patient simulator、autonomous driving、social robot、HRI 或纯视觉语言 benchmark，应给低分。
+
+ranking:
+  top_k: 10
+  candidate_pool: 40
+  keyword_weight: 2.0
+  category_weight: 1.0
+  exclude_penalty: 4.0
+
+llm:
+  enabled: false
+  provider: openai-compatible
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+  timeout_seconds: 60
+
+output:
+  report_dir: reports
+  database_path: paper_radar.sqlite
+  timezone: Asia/Shanghai

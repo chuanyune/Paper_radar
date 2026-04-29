@@ -1,0 +1,19 @@
+[project]
+name = "paper-radar"
+version = "0.1.0"
+description = "Configurable arXiv paper radar with profiles, ranking, reports, and dashboards"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0.0",
+]
+
+[project.scripts]
+paper-radar = "paper_radar.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
